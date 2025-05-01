@@ -45,8 +45,8 @@ class Knapsack:
         if self.knapsackSolver == "recur":
             self.optimalCells, self.optimalWeight, self.optimalValue = self.recursiveKnapsack(map,
                                                                                               self.capacity,
-                                                                                              len(map),
-                                                                                              filename)
+                                                                                              len(map),filename)
+            
         elif self.knapsackSolver == "dynamic":
             self.optimalCells, self.optimalWeight, self.optimalValue = self.dynamicKnapsack(map,
                                                                                             self.capacity,
@@ -70,11 +70,11 @@ class Knapsack:
         """
         # Increment call count on every call - feed back into the function on each call for testing
         stats['count'] += 1
-
+       
         # delete the below 3 lines if function implemented
-        with open(filename + '.txt', "w") as f:
-            f.write(str(stats['count']))
-        stats['logged'] = True
+        # with open(filename + '.txt', "w") as f:
+        #     f.write(str(stats['count']))
+        # stats['logged'] = True
 
         # Base case
         if capacity == 0 or num_items == 0:
@@ -87,8 +87,34 @@ class Knapsack:
         """
         IMPLEMENT ME FOR TASK A
         """
+        l_opt = []
+        w_opt = 0
+        v_opt = 0
 
-        return [], 0, 0
+        t = items[num_items - 1]
+        location = t[0]
+        weight = t[1]
+        value = t[2]
+
+        if weight > capacity:
+            return self.recursiveKnapsack(items, capacity, num_items - 1, filename, stats)
+        
+        l_inc, w_inc, v_inc = self.recursiveKnapsack(items, capacity - weight, num_items - 1, filename, stats)
+        
+        l_exc, w_exc, v_exc = self.recursiveKnapsack(items, capacity, num_items - 1, filename, stats)
+
+        if v_inc + value > v_exc:
+            l_opt = l_inc + [location] 
+            w_opt = w_inc + weight
+            v_opt = v_inc + value
+        else:
+            l_opt = l_exc
+            w_opt = w_exc
+            v_opt = v_exc
+
+        return l_opt,w_opt,v_opt
+
+
 
     def dynamicKnapsack(self, items: list, capacity: int, num_items: int, filename: str):
         """
