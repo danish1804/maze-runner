@@ -87,9 +87,62 @@ class Knapsack:
         """
         IMPLEMENT ME FOR TASK A
         """
+<<<<<<< Updated upstream
 
         return [], 0, 0
+=======
+        l_opt = []
+        w_opt = 0
+        v_opt = 0
 
+        t = items[num_items - 1]
+        location = t[0]
+        weight = t[1]
+        value = t[2]
+
+        if weight > capacity:
+            return self.recursiveKnapsack(items, capacity, num_items - 1, filename, stats)
+        
+        l_inc, w_inc, v_inc = self.recursiveKnapsack(items, capacity - weight, num_items - 1, filename, stats)
+        
+        l_exc, w_exc, v_exc = self.recursiveKnapsack(items, capacity, num_items - 1, filename, stats)
+
+        if v_inc + value > v_exc:
+            l_opt = l_inc + [location] 
+            w_opt = w_inc + weight
+            v_opt = v_inc + value
+        else:
+            l_opt = l_exc
+            w_opt = w_exc
+            v_opt = v_exc
+
+        return l_opt,w_opt,v_opt
+
+    def helper(self, items: list, capacity: int, num_items: int, dp: list):
+
+        # Base Case
+        
+        if num_items==0 or capacity == 0:
+            dp[num_items][capacity] = 0
+            return dp[num_items][capacity]
+        
+        # Checking if the value is already computed
+        if dp[num_items][capacity] is not None:
+            return dp[num_items][capacity]
+        
+        t = items[num_items - 1]
+        location = t[0]
+        weight = t[1]
+        value = t[2]
+>>>>>>> Stashed changes
+
+        if weight > capacity:
+            dp[num_items][capacity] = self.helper(items, capacity, num_items-1, dp)
+            return dp[num_items][capacity]
+            
+        dp[num_items][capacity] = max(self.helper(items, capacity - weight, num_items-1, dp) + value , self.helper(items, capacity, num_items-1, dp))
+        return dp[num_items][capacity]
+        
     def dynamicKnapsack(self, items: list, capacity: int, num_items: int, filename: str):
         """
         Dynamic 0/1 Knapsack that saves the dynamic programming table as a csv.
@@ -105,10 +158,18 @@ class Knapsack:
         dp[0] = [0] * (capacity + 1)
 
         selected_items, selected_weight, max_value = [], 0, 0
+        max_value = self.helper(items, capacity, num_items, dp)
 
-        """
-        IMPLEMENT ME FOR TASK B
-        """
+        current_row = num_items
+        current_col = capacity
+        while (current_row > 9):
+            if dp[current_row-1][current_col] == dp[current_row][current_col]:
+                current_row -= 1
+            else:
+                selected_items.append(items[current_row-1][0])
+                selected_weight += items[current_row-1][1]
+                current_row -= 1
+                current_col -= items[current_row-1][1]
 
         # === Save DP Table to CSV ===
         self.saveCSV(dp, items, capacity, filename)
