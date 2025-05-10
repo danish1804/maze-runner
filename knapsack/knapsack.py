@@ -71,10 +71,10 @@ class Knapsack:
         # Increment call count on every call - feed back into the function on each call for testing
         stats['count'] += 1
 
-        # delete the below 3 lines if function implemented
-        with open(filename + '.txt', "w") as f:
-            f.write(str(stats['count']))
-        stats['logged'] = True
+        # # delete the below 3 lines if function implemented
+        # with open(filename + '.txt', "w") as f:
+        #     f.write(str(stats['count']))
+        # stats['logged'] = True
 
         # Base case
         if capacity == 0 or num_items == 0:
@@ -87,10 +87,6 @@ class Knapsack:
         """
         IMPLEMENT ME FOR TASK A
         """
-<<<<<<< Updated upstream
-
-        return [], 0, 0
-=======
         l_opt = []
         w_opt = 0
         v_opt = 0
@@ -134,7 +130,6 @@ class Knapsack:
         location = t[0]
         weight = t[1]
         value = t[2]
->>>>>>> Stashed changes
 
         if weight > capacity:
             dp[num_items][capacity] = self.helper(items, capacity, num_items-1, dp)
