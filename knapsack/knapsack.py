@@ -70,8 +70,13 @@ class Knapsack:
         """
         # Increment call count on every call - feed back into the function on each call for testing
         stats['count'] += 1
+<<<<<<< HEAD
        
         # delete the below 3 lines if function implemented
+=======
+
+        # # delete the below 3 lines if function implemented
+>>>>>>> origin/task_B
         # with open(filename + '.txt', "w") as f:
         #     f.write(str(stats['count']))
         # stats['logged'] = True
@@ -157,14 +162,14 @@ class Knapsack:
 
         current_row = num_items
         current_col = capacity
-        while (current_row > 9):
+        while (current_row > 0):
             if dp[current_row-1][current_col] == dp[current_row][current_col]:
                 current_row -= 1
             else:
                 selected_items.append(items[current_row-1][0])
                 selected_weight += items[current_row-1][1]
-                current_row -= 1
                 current_col -= items[current_row-1][1]
+                current_row -= 1
 
         # === Save DP Table to CSV ===
         self.saveCSV(dp, items, capacity, filename)
