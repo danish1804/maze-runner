@@ -12,7 +12,7 @@
     "exits": [[-1,3]],
     "pathFinder": "TaskC",
     "solverEntranceIndex": 0,
-    "visualise": false,
+    "visualise": true,
     "mazeFromFile": false,
     "mazeFileName": "sampleMaze01.txt",
     "fileOutput": "testing"
