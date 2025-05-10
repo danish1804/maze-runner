@@ -70,13 +70,8 @@ class Knapsack:
         """
         # Increment call count on every call - feed back into the function on each call for testing
         stats['count'] += 1
-<<<<<<< HEAD
        
         # delete the below 3 lines if function implemented
-=======
-
-        # # delete the below 3 lines if function implemented
->>>>>>> origin/task_B
         # with open(filename + '.txt', "w") as f:
         #     f.write(str(stats['count']))
         # stats['logged'] = True
