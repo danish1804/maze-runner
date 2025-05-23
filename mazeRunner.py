@@ -165,12 +165,20 @@ if __name__ == '__main__':
             entrance = mazeEntrances[solverEntIndex]
             exit = mazeExits[solverEntIndex]
             solver = MazeSolver(pathFinderApproach, knapsack)
+
+            # START TIMING HERE
+            start_time = time.perf_counter()
             findItemsAndCalculatePath(knapsack, solver, maze, entrance, exit, csvFilename)
+            end_time = time.perf_counter()
+            runtime = end_time - start_time
+
+            print(f"\n==> Runtime ({knapsackSolver}): {runtime:.4f} seconds")
         else:
             print("Maze has not been generated or read properly from the file, hence solver wasn't called.")
 
         print("getting to visualisation!", canVisualise)
         # Display maze.
+        
         if bVisualise and canVisualise and isMazeGenerated:
             cellSize = 1
             visualiser = Visualizer(maze, solver, multiPath, cellSize, knapsack)

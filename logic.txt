@@ -1,0 +1,9 @@
+Open set 
+
+closed set
+
+
+in terms of shrtes part of algoritnm g(n) = source to current node distance
+
+heuristic (h) shortest node from current node to goal node euclidian
+g cost distance from starting node 

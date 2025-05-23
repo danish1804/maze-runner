@@ -165,16 +165,18 @@ def main():
         else:
             print(f"{RED}FAIL{RESET}: Inconsistencies in solutions")
 
-    # Cleanup
-    for file in [
-        "testing.csv",
-        "testing.txt",
-        "Knapsack_dynamic_items.csv",
-        "Knapsack_recur_items.csv",
-        "testing/testingConfig_swapped.json"
-    ]:
-        if os.path.exists(file):
-            os.remove(file)
+    
+
+    # # Cleanup
+    # for file in [
+    #     "testing.csv",
+    #     "testing.txt",
+    #     "Knapsack_dynamic_items.csv",
+    #     "Knapsack_recur_items.csv",
+    #     "testing/testingConfig_swapped.json on"
+    # ]:
+    #     if os.path.exists(file):
+    #         os.remove(file)
 
 
 if __name__ == "__main__":
